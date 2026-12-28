@@ -1,0 +1,47 @@
+! Excerpt transcribed from screenshots 07-11. Not a complete or restorable config.
+hostname IOU2
+interface Ethernet0/0
+ switchport access vlan 5
+ switchport mode access
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ shutdown
+ duplex auto
+ spanning-tree portfast disable
+ spanning-tree bpduguard disable
+interface Ethernet0/1
+ switchport access vlan 5
+ switchport mode access
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ shutdown
+ duplex auto
+ spanning-tree portfast disable
+ spanning-tree bpduguard disable
+interface Ethernet0/2
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ shutdown
+ duplex auto
+ spanning-tree portfast disable
+ spanning-tree bpduguard disable
+interface Ethernet0/3
+ shutdown
+ duplex auto
+ spanning-tree portfast disable
+ spanning-tree bpduguard disable
+interface Ethernet1/0
+ no switchport
+ ip address 107.19.205.161 255.255.255.224
+ ip helper-address 107.19.205.1
+ ip ospf 1 area 1
+ shutdown
+interface Vlan6
+ ip address 107.19.206.191 255.255.255.0
+ shutdown
+interface Vlan10
+ ip address 107.19.205.52 255.255.255.128
+ shutdown
+router ospf 1
+logging host 107.19.205.240
+snmp-server community public RO

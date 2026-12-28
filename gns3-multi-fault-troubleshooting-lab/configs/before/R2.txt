@@ -1,0 +1,23 @@
+! Excerpt transcribed from screenshots 17-21. Not a complete or restorable config.
+hostname R2
+interface FastEthernet0/0
+ ip address 107.19.205.162 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly
+ ip ospf dead-interval 39
+ ip ospf 1 area 2
+ shutdown
+ duplex auto
+ speed auto
+interface FastEthernet0/1
+ no ip address
+ ip nat outside
+ ip virtual-reassembly
+ shutdown
+ duplex auto
+ speed auto
+router ospf 1
+ log-adjacency-changes
+logging 107.19.205.12
+snmp-server community public RO
+ntp server 107.19.205.1

@@ -1,0 +1,11 @@
+# Excerpt transcribed from screenshot 31.
+pool 2.debian.pool.ntp.org iburst
+local stratum 10
+driftfile /var/lib/chrony/chrony.drift
+allow 107.19.205.0/26
+allow 107.19.205.160/27
+allow 107.19.205.128/27
+allow 107.19.205.64/26
+allow 107.19.205.192/30
+allow 107.19.205.196/30
+allow 107.19.205.200/30

@@ -1,0 +1,43 @@
+! Excerpt transcribed from screenshots 01-06. Not a complete or restorable config.
+hostname IOU1
+interface Ethernet0/0
+ switchport access vlan 2
+ switchport mode access
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ shutdown
+ duplex auto
+ spanning-tree portfast
+interface Ethernet0/1
+ switchport access vlan 2
+ switchport mode access
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ shutdown
+ duplex auto
+ spanning-tree portfast
+interface Ethernet0/2
+ switchport access vlan 3
+ switchport mode access
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ shutdown
+ duplex auto
+ spanning-tree portfast
+interface Ethernet0/3
+ no switchport
+ ip address 107.19.20.165 255.255.255.0
+ ip helper-address 107.19.207.29
+ ip ospf hello-interval 9
+ ip ospf 1 area 0
+ shutdown
+interface Vlan2
+ ip address 107.19.205.125 255.255.255.252
+ shutdown
+interface Vlan3
+ no ip address
+ shutdown
+router ospf 1
+logging host 107.29.205.120
+snmp-server community public RO
+ntp server 108.19.204.0

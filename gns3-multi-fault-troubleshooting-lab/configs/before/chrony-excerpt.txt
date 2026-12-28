@@ -1,0 +1,6 @@
+# Excerpt transcribed from screenshot 22.
+pool 2.debian.pool.ntp.org iburst
+allow 107.19.205.0/26
+allow 107.18.205.160/27
+allow 107.19.205.128/27
+allow 107.19.207.64/26
